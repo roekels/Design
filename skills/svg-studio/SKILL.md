@@ -5,7 +5,10 @@ description: Write SVG as clean, editable code and check it by rendering before 
 
 # SVG Studio
 
-## In the Design workspace
+## In the Design workspace (roekels/Design)
+Only when the session has the Design repo checked out (it has `cli/design` and a root
+`AGENTS.md`). In any other chat skip this section and use the scripts in this skill directly,
+handing files over in the chat.
 - Projects live in `2D-Design/svg-designs/<project>/` (`cli/design new svg <name>`): sources in
   `design-files/`, renders in `render-files/`, finals in `export-files/`, uploads in
   `reference-files/`. Keep the project's `AGENTS.md` current. Repo rules: root `AGENTS.md`.

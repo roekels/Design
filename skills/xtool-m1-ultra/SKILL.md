@@ -5,7 +5,10 @@ description: Design projects for the xTool M1 Ultra end to end, from idea (birth
 
 # xTool M1 Ultra: idea → Studio-ready SVG
 
-## In the Design workspace
+## In the Design workspace (roekels/Design)
+Only when the session has the Design repo checked out (it has `cli/design` and a root
+`AGENTS.md`). In any other chat skip this section and use the scripts in this skill directly,
+handing files over in the chat.
 - Laser projects (wood, MDF, acrylic, leather, laser-cut card) live in
   `2D-Design/laser-cutting/<project>/` (`cli/design new laser <name>`); blade, pen, foil, vinyl,
   HTV, sticker and paper projects in `2D-Design/vinyl-cutting/<project>/` (`cli/design new vinyl <name>`).

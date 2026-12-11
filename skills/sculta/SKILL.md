@@ -8,7 +8,10 @@ description: Design, model and 3D print objects with Sculta, a headless pure-Rus
 Part A holds the house defaults and lessons for printing on Ruan's Bambu. **They win over the
 generic engine guide in Part B** (for example: always `units("mm")`, deliver an STL, not a GLB).
 
-## In the Design workspace
+## In the Design workspace (roekels/Design)
+Only when the session has the Design repo checked out (it has `cli/design` and a root
+`AGENTS.md`). In any other chat skip this section and use the scripts in this skill directly,
+handing files over in the chat.
 - Projects live in `3D-Design/3D-Printing/<project>/` (`cli/design new 3d <name>`). Repo rules:
   root `AGENTS.md`.
 - Model source `design-files/<part>.sculta` (or a Python generator that writes it). Keep it:

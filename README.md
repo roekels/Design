@@ -9,3 +9,14 @@ delivered in chat and everything is pushed here between sessions.
 - `cli/design`: workspace CLI (`new`, `ls`, `render`, `check`, `export`, `save`, `doctor`)
 - `skills/`: svg-studio, xtool-m1-ultra (laser, blade, pen, foil) and sculta (3D modelling and printing)
 - `2D-Design/` and `3D-Design/`: project folders per discipline, plus `examples/`
+
+## Install the skills as a plugin
+`skills/` is the `design` plugin, and this repo is its marketplace (`roekels-design`).
+
+- **Claude app / claude.ai (organization):** Organization settings → Plugins → Add →
+  Sync from GitHub → `roekels/Design`, then set the `design` plugin to "Installed by default".
+- **Claude Code CLI:**
+  ```
+  /plugin marketplace add roekels/Design
+  /plugin install design@roekels-design
+  ```

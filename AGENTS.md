@@ -70,6 +70,18 @@ Every project has the same shape (`cli/design new <kind> <name>` creates it):
   beyond what the design itself shows.
 - Julia writes in German: answer her in German; project files can stay in English.
 
+## The skills are also a plugin
+`skills/` is the **`design` plugin** (`skills/.claude-plugin/plugin.json`), listed in the repo's
+marketplace (`.claude-plugin/marketplace.json`, name `roekels-design`). Installed, it gives every
+chat and session `design:svg-studio`, `design:xtool-m1-ultra` and `design:sculta`.
+- When you change a skill, **bump `version` in `skills/.claude-plugin/plugin.json`** (patch for
+  wording and lessons, minor for new scripts or sections) so installs pick up the update.
+- Keep the plugin self-contained: nothing in `skills/` may point outside it except the
+  "In the Design workspace" sections, which only apply when this repo is checked out.
+- Check after edits: `claude plugin validate .` (must pass).
+- `.claude/skills/` links the skills into sessions on this repo. Once the plugin is installed
+  everywhere, those three links can go (keep `design-workspace`).
+
 ## Tools
 `cli/design doctor` shows what is installed; `--install` adds the Python packages
 (fonttools, playwright, skia-pathops, shapely, cairosvg) and Sculta (`npm i -g sculta-3d`).

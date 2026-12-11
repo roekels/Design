@@ -1,0 +1,14 @@
+{
+  "name": "roekels-design",
+  "owner": {
+    "name": "roekels"
+  },
+  "description": "Ruan's design skills: SVG, xTool M1 Ultra laser and vinyl, Sculta 3D printing.",
+  "plugins": [
+    {
+      "name": "design",
+      "source": "./skills",
+      "description": "SVG, xTool laser/vinyl and Sculta 3D printing skills from the Design workspace."
+    }
+  ]
+}
