@@ -13,8 +13,12 @@ delivered in chat and everything is pushed here between sessions.
 ## Install the skills as a plugin
 `skills/` is the `design` plugin, and this repo is its marketplace (`roekels-design`).
 
-- **Claude app / claude.ai (organization):** Organization settings → Plugins → Add →
-  Sync from GitHub → `roekels/Design`, then set the `design` plugin to "Installed by default".
+- **claude.ai, personal (Pro/Max):** claude.ai/customize/plugins → Add → Add marketplace →
+  `roekels/Design` (connect GitHub and give the Claude GitHub App access to the repo if asked),
+  then install `design`.
+- **claude.ai, organization (Team/Enterprise owner):** claude.ai/admin-settings → Plugins & skills →
+  Add → Sync from GitHub → `roekels/Design`, keep "Sync automatically" on, set `design` to
+  "Installed by default".
 - **Claude Code CLI:**
   ```
   /plugin marketplace add roekels/Design
