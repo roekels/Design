@@ -28,7 +28,8 @@ cli/design                   workspace CLI (new, ls, render, check, export, save
 skills/svg-studio/           SVG craft: contract, references, render/validate/audio scripts
 skills/xtool-m1-ultra/       laser, blade, pen, foil on the xTool: layers, svgkit.py, fonts
 skills/sculta/               3D modelling and printing: house print rules + Sculta engine guide
-.claude/skills/              links to the skills above, so sessions load them by name
+.claude-plugin/              marketplace roekels-design: skills/ is the `design` plugin
+.claude/skills/              link to the workspace skill (root SKILL.md) only
 2D-Design/svg-designs/       SVG projects            (skill: svg-studio)
 2D-Design/laser-cutting/     laser projects          (skill: xtool-m1-ultra)
 2D-Design/vinyl-cutting/     blade/vinyl projects    (skill: xtool-m1-ultra)
@@ -79,8 +80,8 @@ chat and session `design:svg-studio`, `design:xtool-m1-ultra` and `design:sculta
 - Keep the plugin self-contained: nothing in `skills/` may point outside it except the
   "In the Design workspace" sections, which only apply when this repo is checked out.
 - Check after edits: `claude plugin validate .` (must pass).
-- `.claude/skills/` links the skills into sessions on this repo. Once the plugin is installed
-  everywhere, those three links can go (keep `design-workspace`).
+- The plugin is installed on the claude.ai account (2026-12-11), so the skills load as
+  `design:*` everywhere. Don't add copies or links of them in `.claude/skills/`.
 
 ## Tools
 `cli/design doctor` shows what is installed; `--install` adds the Python packages

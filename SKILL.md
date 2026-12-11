@@ -12,13 +12,14 @@ work in its folders, deliver in chat, push.
 
 | The user wants | Kind | Projects in | Load skill |
 |---|---|---|---|
-| Illustration, icon, logo, poster art, animated SVG, PNG/PDF/video from SVG | `svg` | `2D-Design/svg-designs/` | `svg-studio` |
-| Something the **laser** engraves or cuts: wood, MDF, acrylic, leather, card; tags, signs, ornaments, boxes, cards | `laser` | `2D-Design/laser-cutting/` | `xtool-m1-ultra` |
-| Something the **blade** cuts: vinyl, HTV/T-shirt transfer, stickers, paper and card, pen and foil work | `vinyl` | `2D-Design/vinyl-cutting/` | `xtool-m1-ultra` |
-| A 3D printed object or any 3D model: holder, part, ornament, scale model | `3d` | `3D-Design/3D-Printing/` | `sculta` |
+| Illustration, icon, logo, poster art, animated SVG, PNG/PDF/video from SVG | `svg` | `2D-Design/svg-designs/` | `design:svg-studio` |
+| Something the **laser** engraves or cuts: wood, MDF, acrylic, leather, card; tags, signs, ornaments, boxes, cards | `laser` | `2D-Design/laser-cutting/` | `design:xtool-m1-ultra` |
+| Something the **blade** cuts: vinyl, HTV/T-shirt transfer, stickers, paper and card, pen and foil work | `vinyl` | `2D-Design/vinyl-cutting/` | `design:xtool-m1-ultra` |
+| A 3D printed object or any 3D model: holder, part, ornament, scale model | `3d` | `3D-Design/3D-Printing/` | `design:sculta` |
 
-All skills live in `skills/<name>/SKILL.md` (linked into `.claude/skills/`, so they load
-by name). Use the repo copies, not older global copies of the same skills.
+The skills live in `skills/<name>/SKILL.md` and reach every chat and session through the
+`design` plugin, as `design:svg-studio`, `design:xtool-m1-ultra` and `design:sculta`. If the
+plugin is missing in a session, read `skills/<name>/SKILL.md` directly.
 
 Paper cards sit on either side: blade cut → `vinyl`, laser cut or engraved → `laser`.
 A job with both (foil + laser) lives where the final cut happens. Charts from data are
