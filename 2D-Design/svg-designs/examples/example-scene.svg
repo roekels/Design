@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 288" width="512" height="288">
+  <!-- Harbour at night. Timeline 6.4 s: foghorn 1.0-2.2 s and 3.4-4.6 s, buoy bell at 5.2 s. -->
+  <defs>
+    <linearGradient id="r-grad-sky" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#0b1430"/><stop offset=".7" stop-color="#1f3358"/><stop offset="1" stop-color="#3a4f6e"/>
+    </linearGradient>
+    <linearGradient id="r-grad-sea" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#1c4a5e"/><stop offset="1" stop-color="#0c2433"/>
+    </linearGradient>
+    <linearGradient id="r-grad-tower" x1="0" x2="1" y1="0" y2="0">
+      <stop stop-color="#8f8c86"/><stop offset=".45" stop-color="#ece6d8"/><stop offset="1" stop-color="#b9b3a6"/>
+    </linearGradient>
+    <linearGradient id="r-grad-beam" x1="0" x2="1" y1="0" y2="0">
+      <stop stop-color="#ffe7a6" stop-opacity=".85"/><stop offset=".5" stop-color="#ffe7a6" stop-opacity=".28"/><stop offset="1" stop-color="#ffe7a6" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="r-grad-moonglow">
+      <stop offset=".3" stop-color="#f3ecd2" stop-opacity=".35"/><stop offset="1" stop-color="#f3ecd2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="r-grad-lamp">
+      <stop stop-color="#fff3c4"/><stop offset=".4" stop-color="#ffd98a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="r-grad-vignette">
+      <stop offset=".6" stop-color="#050a18" stop-opacity="0"/><stop offset="1" stop-color="#050a18" stop-opacity=".5"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .joint{transform-origin:0px 0px;transform-box:view-box}
+    .star-a{animation:kf_twinkle 1.6s ease-in-out 4 both}
+    .star-b{animation:kf_twinkle 1.6s ease-in-out -0.8s 4.5 both}
+    .beam-sweep{animation:kf_beam_sweep 6.4s ease-in-out 1 both}
+    .lamp-glow{animation:kf_lamp_glow 6.4s linear 1 both}
+    .horn-rings{animation:kf_horn_on 6.4s steps(1,end) 1 both}
+    .ring-1{animation:kf_ring 0.4s linear 16 both}
+    .ring-2{animation:kf_ring 0.4s linear -0.27s 16.675 both}
+    .ring-3{animation:kf_ring 0.4s linear -0.13s 16.325 both}
+    .wave-far{animation:kf_wave_far 3.2s linear 2 both}
+    .wave-near{animation:kf_wave_near 1.6s linear 4 both}
+    .boat-drift{animation:kf_boat_drift 6.4s linear 1 both}
+    .boat-bob{animation:kf_boat_bob 1.6s ease-in-out 4 both}
+    .buoy-rock{animation:kf_buoy_rock 6.4s ease-in-out 1 both}
+    .bell-flash{animation:kf_bell_on 6.4s steps(1,end) 1 both}
+    .fog-drift{animation:kf_fog_drift 6.4s linear 1 both}
+    .caption-horn{animation:kf_horn_on 6.4s steps(1,end) 1 both}
+    .caption-bell{animation:kf_bell_on 6.4s steps(1,end) 1 both}
+    @keyframes kf_twinkle{0%,100%{opacity:1}50%{opacity:.25}}
+    @keyframes kf_beam_sweep{0%,100%{transform:rotate(-15deg)}50%{transform:rotate(11deg)}}
+    @keyframes kf_lamp_glow{0%,14%{opacity:.55}15.625%,34.375%{opacity:1}37%,51.5%{opacity:.55}53.125%,71.875%{opacity:1}74.5%,100%{opacity:.55}}
+    @keyframes kf_horn_on{0%{opacity:0}15.625%{opacity:1}34.375%{opacity:0}53.125%{opacity:1}71.875%,100%{opacity:0}}
+    @keyframes kf_ring{0%,100%{opacity:.15}50%{opacity:1}}
+    @keyframes kf_wave_far{from{transform:translate(0px,0px)}to{transform:translate(-64px,0px)}}
+    @keyframes kf_wave_near{from{transform:translate(0px,0px)}to{transform:translate(-48px,0px)}}
+    @keyframes kf_boat_drift{from{transform:translate(0px,0px)}to{transform:translate(44px,0px)}}
+    @keyframes kf_boat_bob{0%,100%{transform:translate(0px,0px) rotate(-2.5deg)}50%{transform:translate(0px,-3px) rotate(2.5deg)}}
+    @keyframes kf_buoy_rock{0%,81.25%{transform:rotate(0deg)}84.5%{transform:rotate(11deg)}88.5%{transform:rotate(-8deg)}92.5%{transform:rotate(4deg)}96.5%,100%{transform:rotate(0deg)}}
+    @keyframes kf_bell_on{0%{opacity:0}81.25%{opacity:1}95%,100%{opacity:0}}
+    @keyframes kf_fog_drift{from{transform:translate(0px,0px)}to{transform:translate(-36px,0px)}}
+  </style>
+
+  <g id="g-sky" data-role="object">
+    <path d="M0 0H512V200H0Z" fill="url(#r-grad-sky)"/>
+  </g>
+
+  <g id="g-stars" data-role="object" fill="#e8ecf5">
+    <g class="star-a"><circle cx="38" cy="28" r="1.2"/><circle cx="212" cy="22" r="1"/><circle cx="296" cy="66" r="1.3"/><circle cx="470" cy="118" r="1"/><circle cx="170" cy="62" r=".9"/><circle cx="330" cy="20" r="1.1"/></g>
+    <g class="star-b"><circle cx="84" cy="58" r="1"/><circle cx="252" cy="44" r="1.3"/><circle cx="488" cy="30" r="1.1"/><circle cx="22" cy="92" r=".9"/><circle cx="232" cy="96" r="1"/><circle cx="346" cy="112" r=".9"/></g>
+  </g>
+
+  <g id="g-moon" data-role="object">
+    <circle cx="404" cy="58" r="62" fill="url(#r-grad-moonglow)"/>
+    <circle cx="404" cy="58" r="21" fill="#f3ecd2"/>
+    <circle cx="396" cy="51" r="5" fill="#d9d1b4"/><circle cx="411" cy="64" r="3.5" fill="#d9d1b4"/><circle cx="409" cy="47" r="2" fill="#d9d1b4"/>
+  </g>
+
+  <g id="g-beam" data-role="effect">
+    <g transform="translate(118 105)">
+      <g class="beam-sweep joint"><path d="M0 0L430-58V58Z" fill="url(#r-grad-beam)"/></g>
+    </g>
+  </g>
+
+  <g id="g-sea" data-role="object">
+    <path d="M0 196H512V288H0Z" fill="url(#r-grad-sea)"/>
+    <g id="g-sea-moonpath" data-role="part" stroke="#f3ecd2" stroke-linecap="round" opacity=".45">
+      <path d="M388 203H420M392 211H414M384 220H424M396 229H410M390 239H418" stroke-width="1.6"/>
+    </g>
+    <g id="g-sea-waves-far" data-role="part">
+      <g class="wave-far joint" fill="none" stroke="#3a8296" stroke-width="1.2" stroke-linecap="round" opacity=".7">
+        <path d="M-64 212q16-5 32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0"/>
+        <path d="M-40 230q16-5 32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="g-rock" data-role="object">
+    <path d="M30 288Q44 238 82 224Q112 210 152 217Q182 224 194 252Q204 272 220 288Z" fill="#141b2b"/>
+    <path d="M84 225Q112 212 150 218" fill="none" stroke="#3b4a66" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <g id="g-lighthouse" data-role="object">
+    <g transform="translate(118 216)">
+      <g id="g-lighthouse-tower" data-role="part">
+        <path d="M-16 0L-10-96H10L16 0Z" fill="url(#r-grad-tower)" stroke="#55585f" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M-14.8-20L-13.8-36H13.8L14.8-20Z" fill="#b5483f"/>
+        <path d="M-12.9-50L-11.6-70H11.6L12.9-50Z" fill="#b5483f"/>
+        <path d="M-4 0V-10Q0-15 4-10V0Z" fill="#3a3f4b"/>
+        <path d="M-2-82h4v7h-4Z" fill="#3a3f4b"/>
+      </g>
+      <g id="g-lighthouse-lantern" data-role="part">
+        <path d="M-15-101H15V-96H-15Z" fill="#3a3f4b"/>
+        <path d="M-8-118H8V-101H-8Z" fill="#ffe9a8" stroke="#3a3f4b" stroke-width="1.2"/>
+        <path d="M-3-118V-101M3-118V-101" stroke="#3a3f4b" stroke-width="1"/>
+        <path d="M-11-118L0-131L11-118Z" fill="#b5483f" stroke="#55312d" stroke-width="1" stroke-linejoin="round"/>
+        <circle cx="0" cy="-133" r="1.8" fill="#55312d"/>
+        <circle class="lamp-glow" cx="0" cy="-110" r="20" fill="url(#r-grad-lamp)"/>
+      </g>
+      <g id="g-lighthouse-horn-rings" data-role="effect" transform="translate(0 -88)">
+        <g class="horn-rings" opacity="0" fill="none" stroke="#ffd98a" stroke-width="2" stroke-linecap="round">
+          <path class="ring-1" d="M18-9A20 20 0 0 1 18 9M-18-9A20 20 0 0 0-18 9"/>
+          <path class="ring-2" d="M26-14A30 30 0 0 1 26 14M-26-14A30 30 0 0 0-26 14"/>
+          <path class="ring-3" d="M34-19A40 40 0 0 1 34 19M-34-19A40 40 0 0 0-34 19"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <g id="g-boat" data-role="object">
+    <g transform="translate(286 238)">
+      <g class="boat-drift joint">
+        <g class="boat-bob joint">
+          <path d="M-24 0Q-19 11-8 11H11Q21 11 26 0Z" fill="#7a3b2e" stroke="#3f211b" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M-21 3H23" stroke="#c98b6b" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M0 0V-38" stroke="#3f211b" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M3-35L3-5H22Z" fill="#e8dcc0" stroke="#8d846e" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M-3-31L-3-5H-16Z" fill="#d6c9aa" stroke="#8d846e" stroke-width="1" stroke-linejoin="round"/>
+          <circle cx="-19" cy="-3" r="2" fill="#ffd98a"/>
+        </g>
+        <path d="M-30 12Q-10 9 30 12" fill="none" stroke="#6fb3c4" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="g-buoy" data-role="object">
+    <g transform="translate(452 252)">
+      <g class="buoy-rock joint">
+        <path d="M-7-2L0-24L7-2" fill="none" stroke="#c9ced8" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="0" cy="-11" r="3.2" fill="#d1a94a" stroke="#6e5a26" stroke-width=".8"/>
+        <circle cx="0" cy="-26" r="2" fill="#ff8f6b"/>
+        <path d="M-11-2H11Q8 7 0 7Q-8 7-11-2Z" fill="#b5483f" stroke="#55312d" stroke-width="1" stroke-linejoin="round"/>
+        <g class="bell-flash" opacity="0" fill="none" stroke="#d1a94a" stroke-width="1.4" stroke-linecap="round">
+          <path d="M8-17Q12-11 8-5M-8-17Q-12-11-8-5M13-20Q19-11 13-2M-13-20Q-19-11-13-2"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <g id="g-sea-front" data-role="object">
+    <g class="wave-near joint">
+      <path d="M-48 266q12-6 24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0V292H-48Z" fill="#0a1e2c"/>
+    </g>
+  </g>
+
+  <g id="g-fog" data-role="effect">
+    <g class="fog-drift joint" fill="#c9d6e2">
+      <ellipse cx="250" cy="192" rx="170" ry="9" opacity=".12"/>
+      <ellipse cx="470" cy="204" rx="120" ry="7" opacity=".1"/>
+    </g>
+  </g>
+
+  <g id="g-vignette" data-role="effect">
+    <path d="M0 0H512V288H0Z" fill="url(#r-grad-vignette)"/>
+  </g>
+
+  <g id="g-captions" data-role="object" font-family="'DM Sans','Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#ffffff" stroke="#0b1430" stroke-width="3" paint-order="stroke" stroke-linejoin="round">
+    <text class="caption-horn" opacity="0" x="256" y="279">[ foghorn ]</text>
+    <text class="caption-bell" opacity="0" x="256" y="279">[ buoy bell ]</text>
+  </g>
+</svg>
