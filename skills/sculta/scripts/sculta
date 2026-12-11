@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Run Sculta: the copy bundled in this skill (pinned, works offline), else one on PATH, else npx.
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+VENDORED="$HERE/../vendor/sculta-3d/bin/sculta.mjs"
+if command -v node >/dev/null 2>&1 && [ -f "$VENDORED" ]; then exec node "$VENDORED" "$@"; fi
+if command -v sculta >/dev/null 2>&1; then exec sculta "$@"; fi
+if command -v npx >/dev/null 2>&1; then exec npx -y -p sculta-3d sculta "$@"; fi
+echo "sculta: needs Node.js 18+ (not found). Install node, or npm i -g sculta-3d." >&2; exit 127

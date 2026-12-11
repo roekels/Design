@@ -8,6 +8,19 @@ description: Design, model and 3D print objects with Sculta, a headless pure-Rus
 Part A holds the house defaults and lessons for printing on Ruan's Bambu. **They win over the
 generic engine guide in Part B** (for example: always `units("mm")`, deliver an STL, not a GLB).
 
+## Running Sculta (any chat or session)
+Use the copy bundled with this skill: **`scripts/sculta`** (Sculta 0.4.6 WASM, in
+`vendor/sculta-3d/`). It needs only Node.js 18+: no npm install and no network, so it works in a
+claude.ai chat sandbox as well as in Claude Code. Wherever Part B says `sculta ...`, run
+`<this skill dir>/scripts/sculta ...` instead. It falls back to a `sculta` on PATH, then `npx`.
+- Quick check first: `scripts/sculta version`. If Node is missing, say so and stop; don't fake a model.
+- Typical print run: `scripts/sculta eval --strict --critique --unit mm --out part.stl --render part.png --size 1024 part.sculta`,
+  then `python3 scripts/printcheck.py part.stl` (needs numpy).
+- In a chat, hand over the STL and the preview PNG as downloadable files. The MCP server
+  option in Part B is for Claude Code only.
+- Bundled under GPL-3.0 (`vendor/sculta-3d/LICENSE`). To update: copy `bin/`, `lib/`, `wasm/`,
+  `package.json` and `LICENSE` from a newer `sculta-3d` npm package and bump the plugin version.
+
 ## In the Design workspace (roekels/Design)
 Only when the session has the Design repo checked out (it has `cli/design` and a root
 `AGENTS.md`). In any other chat skip this section and use the scripts in this skill directly,

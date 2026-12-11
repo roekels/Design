@@ -85,5 +85,5 @@ chat and session `design:svg-studio`, `design:xtool-m1-ultra` and `design:sculta
 
 ## Tools
 `cli/design doctor` shows what is installed; `--install` adds the Python packages
-(fonttools, playwright, skia-pathops, shapely, cairosvg) and Sculta (`npm i -g sculta-3d`).
+(fonttools, playwright, skia-pathops, shapely, cairosvg). Sculta is bundled in `skills/sculta/vendor/` and only needs Node.
 Rendering uses Playwright with the preinstalled Chromium.
