@@ -1,7 +1,28 @@
+---
+name: xtool-m1-ultra
+description: Design projects for the xTool M1 Ultra end to end, from idea (birthday card, tag, sticker, t-shirt transfer, sign, ornament, slot-together box) to a Studio-ready SVG with red cut / black line-engrave / light-grey fill-engrave / gold foil / purple fold / blue guide layers, multi-file stacks registered 1:1, overlaps welded. Use for any laser, blade, pen, foil, inkjet, vinyl or heat-transfer project on the M1 Ultra or xTool Studio.
+---
+
 # xTool M1 Ultra: idea → Studio-ready SVG
 
-Shared machine reference for `laser-cutting` and `vinyl-cutting`. Paths below
-(`scripts/`, `fonts/`) are relative to `2D-Design/_shared/xtool/`.
+## In the Design workspace
+- Laser projects (wood, MDF, acrylic, leather, laser-cut card) live in
+  `2D-Design/laser-cutting/<project>/` (`cli/design new laser <name>`); blade, pen, foil, vinyl,
+  HTV, sticker and paper projects in `2D-Design/vinyl-cutting/<project>/` (`cli/design new vinyl <name>`).
+  A job with both lives where the final cut happens. Repo rules: root `AGENTS.md`.
+- Each project: generator script in `design-files/` (e.g. `build.py`, so every change is a re-run),
+  previews and variation sheets in `render-files/`, machine SVGs and run sheet in `export-files/`,
+  uploads in `reference-files/`, decisions and measurements in the project's `AGENTS.md`.
+- Import svgkit from a generator in `design-files/`:
+  ```python
+  import sys; from pathlib import Path
+  sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "skills/xtool-m1-ultra/scripts"))
+  from svgkit import Design, CARD_SIZES
+  ```
+- Shortcuts: `cli/design check file.svg [--mode M]` (laser projects default to `laser`, vinyl
+  projects to `blade`) and `cli/design render file.svg` (preview into `render-files/`).
+- Paths below (`scripts/`, `fonts/`) are relative to `skills/xtool-m1-ultra/`.
+- Finished projects the user liked go into that discipline's `examples/`.
 
 Goal: hand back an SVG that imports into **xTool Studio** at true size, with every
 object already on the right colour layer, plus a short run sheet (modes, order,
@@ -255,3 +276,23 @@ Font choice is flexible; any font file works. Ask which font if it matters, look
 the file in the person's font folders or attachments, and outline it with
 `text_path(font=...)`. Script fonts are fine for cutting, pen and foil because the text
 is welded. If no font file is available, say so rather than substituting silently.
+
+## Laser specifics
+- Material is the first question: it decides kerf, detail size and whether laser is allowed at all.
+- Pass order: engrave (black line, light-grey fill) → score (purple) → cut (red) last.
+- Engraving on wood reads darker than the preview and edges char: say so in the run sheet.
+- Acrylic engraves white; plan the contrast for that.
+- New material or batch with slots: cut a fit-test comb first and record the result in the
+  project's `AGENTS.md` and in House lessons below.
+
+## Blade, vinyl, pen and foil specifics
+- HTV: mirrored (`save(..., mirror=True)`), and say so in the file name:
+  `shirt-final-htv-MIRRORED.svg`.
+- Vinyl decals and stickers: weld everything, no islands under ~2 mm, add a weeding box
+  (red rectangle 3 mm around the design).
+- Paper and card: electrostatic mat, ≥ 2 mm bridges, ≥ 1 mm details, purple score for folds.
+- Print-then-cut stickers: artwork on the `print` layer inside 285 × 280 mm, red contour.
+
+## House lessons
+Dated, one line each. Add as projects teach them.
+- 2026-11-15: 3 mm MDF, a slot drawn at 2.80 mm is slightly loose; 2.75 mm for a press fit.

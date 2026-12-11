@@ -1,6 +1,6 @@
 ---
 name: design-workspace
-description: Navigate and work in the Design repo, Ruan's and Julia's workspace for SVG designs, laser and vinyl cutting on the xTool M1 Ultra, and 3D printing. Use for any design, cutting or printing request: find or create the project, route to the discipline skill, keep the project's AGENTS.md current, deliver files in chat and push.
+description: Navigate and work in the Design repo, Ruan's and Julia's workspace for SVG designs, laser and vinyl cutting on the xTool M1 Ultra, and 3D printing. Use for any design, cutting or printing request: find or create the project, load the right skill from skills/, keep the project's AGENTS.md current, deliver files in chat and push.
 ---
 
 # Design workspace
@@ -10,12 +10,15 @@ work in its folders, deliver in chat, push.
 
 ## 1. Route the request
 
-| The user wants | Kind | Folder | Read |
+| The user wants | Kind | Projects in | Load skill |
 |---|---|---|---|
-| Illustration, icon, logo, poster art, animated SVG, PNG/PDF/video from SVG | `svg` | `2D-Design/svg-designs/` | its `SKILL.md` |
-| Something the **laser** engraves or cuts: wood, MDF, acrylic, leather, card; tags, signs, ornaments, boxes, cards | `laser` | `2D-Design/laser-cutting/` | its `SKILL.md` |
-| Something the **blade** cuts: vinyl, HTV/T-shirt transfer, stickers, paper and card, pen and foil work | `vinyl` | `2D-Design/vinyl-cutting/` | its `SKILL.md` |
-| A 3D printed object: holder, part, ornament, scale model | `3d` | `3D-Design/3D-Printing/` | its `SKILL.md` |
+| Illustration, icon, logo, poster art, animated SVG, PNG/PDF/video from SVG | `svg` | `2D-Design/svg-designs/` | `svg-studio` |
+| Something the **laser** engraves or cuts: wood, MDF, acrylic, leather, card; tags, signs, ornaments, boxes, cards | `laser` | `2D-Design/laser-cutting/` | `xtool-m1-ultra` |
+| Something the **blade** cuts: vinyl, HTV/T-shirt transfer, stickers, paper and card, pen and foil work | `vinyl` | `2D-Design/vinyl-cutting/` | `xtool-m1-ultra` |
+| A 3D printed object or any 3D model: holder, part, ornament, scale model | `3d` | `3D-Design/3D-Printing/` | `sculta` |
+
+All skills live in `skills/<name>/SKILL.md` (linked into `.claude/skills/`, so they load
+by name). Use the repo copies, not older global copies of the same skills.
 
 Paper cards sit on either side: blade cut → `vinyl`, laser cut or engraved → `laser`.
 A job with both (foil + laser) lives where the final cut happens. Charts from data are
@@ -51,13 +54,14 @@ cli/design new laser xmas-tags-2026 --purpose "wooden gift tags, 3 mm MDF, famil
 | `design render <file> [-o out] [--strip] [--stl]` | `.svg` → PNG (svg-studio renderer, or svgkit preview for laser/vinyl); `.sculta` → 4-view PNG (+ STL with `--stl`) |
 | `design check <file> [--dest D] [--mode M]` | `.svg` → svg-studio validator (`--dest browser/img/office/video/print`) or xTool validator (`--mode laser/blade/pen/foil/inkjet`); `.stl` → printcheck |
 | `design export <file>... [--to name]` | copy into the project's `export-files/` |
-| `design save [-m msg]` | git add, commit, push (with retries) |
+| `design save [-m msg]` | git add, commit, merge origin/main, push the branch and `main` |
 | `design doctor [--install]` | tool check, install what is missing |
 
 `cli/design` runs from anywhere in the repo (`python3 cli/design ...` if not executable).
 
 ## 5. Where knowledge lives
 - **Project facts** (sizes, names, choices, what failed): the project's `AGENTS.md`.
-- **House rules for a discipline** (fits, fonts, settings that worked): that discipline's `SKILL.md`.
-- **Machine reference** (xTool layers, sizes, svgkit API): `2D-Design/_shared/xtool/xtool-m1-ultra.md`.
+- **House rules and lessons for a craft** (fits, fonts, settings that worked): House lessons
+  in that skill's `skills/<name>/SKILL.md`.
 - **Workspace rules** (git, delivery, layout): `AGENTS.md`.
+- **Good past work to build from**: the discipline's `examples/`.

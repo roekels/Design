@@ -7,4 +7,5 @@ delivered in chat and everything is pushed here between sessions.
 - `SKILL.md`: how to navigate the workspace and route a request
 - `AGENTS.md`: rules for Claude (git, delivery, layout, project memory)
 - `cli/design`: workspace CLI (`new`, `ls`, `render`, `check`, `export`, `save`, `doctor`)
-- `2D-Design/` and `3D-Design/`: one skill per discipline, `examples/`, and one folder per project
+- `skills/`: svg-studio, xtool-m1-ultra (laser, blade, pen, foil) and sculta (3D modelling and printing)
+- `2D-Design/` and `3D-Design/`: project folders per discipline, plus `examples/`

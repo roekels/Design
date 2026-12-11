@@ -7,7 +7,7 @@
   design render <file> [-o out.png]            preview -> the project's render-files/
   design check <file> [--dest D | --mode M]    validate an SVG or a print STL
   design export <file>... [--to <name>]        copy finished files into export-files/
-  design save [-m "message"]                   git add, commit and push the current branch
+  design save [-m "message"]                   git add, commit, push the branch and main
   design doctor [--install]                    check (and install) the tools the skills need
 
 Python stdlib only. Run from anywhere inside the repo.
@@ -23,10 +23,11 @@ KINDS = {
     "3d":    ROOT / "3D-Design" / "3D-Printing",
 }
 SUBDIRS = ["reference-files", "design-files", "render-files", "export-files"]
-RESERVED = {"examples", "references", "scripts", "assets", "_shared"}
-SVGSTUDIO = KINDS["svg"] / "scripts"
-SVGKIT = ROOT / "2D-Design" / "_shared" / "xtool" / "scripts" / "svgkit.py"
-PRINTCHECK = KINDS["3d"] / "scripts" / "printcheck.py"
+RESERVED = {"examples"}
+SKILLS = ROOT / "skills"
+SVGSTUDIO = SKILLS / "svg-studio" / "scripts"
+SVGKIT = SKILLS / "xtool-m1-ultra" / "scripts" / "svgkit.py"
+PRINTCHECK = SKILLS / "sculta" / "scripts" / "printcheck.py"
 TEMPLATE = Path(__file__).resolve().parent / "templates" / "AGENTS.md"
 
 
@@ -205,7 +206,16 @@ def git(*args, check=True, capture=False):
     return r
 
 
+def push(ref, upstream=True):
+    for i in range(5):
+        if git("push", *(["-u"] if upstream else []), "origin", ref, check=False).returncode == 0:
+            return True
+        time.sleep(2 ** (i + 1))
+    return False
+
+
 def cmd_save(a):
+    """Commit everything, push the current branch, and bring main up to it (main is the trunk)."""
     branch = git("rev-parse", "--abbrev-ref", "HEAD", capture=True).stdout.strip()
     git("add", "-A")
     if git("diff", "--cached", "--quiet", check=False).returncode:
@@ -213,11 +223,15 @@ def cmd_save(a):
         git("commit", "-q", "-m", msg)
     else:
         print("nothing new to commit")
-    for i in range(5):
-        if git("push", "-u", "origin", branch, check=False).returncode == 0:
-            print(f"pushed {branch}"); return
-        time.sleep(2 ** (i + 1))
-    die(f"push of {branch} failed after retries")
+    # take in what other sessions pushed to main, so the push below fast-forwards
+    if git("fetch", "-q", "origin", "main", check=False).returncode == 0:
+        if git("merge", "-q", "--no-edit", "FETCH_HEAD", check=False).returncode:
+            die("merge with origin/main has conflicts: resolve them, then run save again")
+    if branch != "main" and not push(branch):
+        die(f"push of {branch} failed after retries")
+    if not push("HEAD:main", upstream=False) if branch != "main" else push("main"):
+        die("push to main failed after retries")
+    print(f"pushed {branch}" + (" and main" if branch != "main" else ""))
 
 
 def cmd_doctor(a):
