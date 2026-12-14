@@ -5,28 +5,6 @@ description: Design projects for the xTool M1 Ultra end to end, from idea (birth
 
 # xTool M1 Ultra: idea → Studio-ready SVG
 
-## In the Design workspace (roekels/Design)
-Only when the session has the Design repo checked out (it has `cli/design` and a root
-`AGENTS.md`). In any other chat skip this section and use the scripts in this skill directly,
-handing files over in the chat.
-- Laser projects (wood, MDF, acrylic, leather, laser-cut card) live in
-  `2D-Design/laser-cutting/<project>/` (`cli/design new laser <name>`); blade, pen, foil, vinyl,
-  HTV, sticker and paper projects in `2D-Design/vinyl-cutting/<project>/` (`cli/design new vinyl <name>`).
-  A job with both lives where the final cut happens. Repo rules: root `AGENTS.md`.
-- Each project: generator script in `design-files/` (e.g. `build.py`, so every change is a re-run),
-  previews and variation sheets in `render-files/`, machine SVGs and run sheet in `export-files/`,
-  uploads in `reference-files/`, decisions and measurements in the project's `AGENTS.md`.
-- Import svgkit from a generator in `design-files/`:
-  ```python
-  import sys; from pathlib import Path
-  sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "skills/xtool-m1-ultra/scripts"))
-  from svgkit import Design, CARD_SIZES
-  ```
-- Shortcuts: `cli/design check file.svg [--mode M]` (laser projects default to `laser`, vinyl
-  projects to `blade`) and `cli/design render file.svg` (preview into `render-files/`).
-- Paths below (`scripts/`, `fonts/`) are relative to `skills/xtool-m1-ultra/`.
-- Finished projects the user liked go into that discipline's `examples/`.
-
 Goal: hand back an SVG that imports into **xTool Studio** at true size, with every
 object already on the right colour layer, plus a short run sheet (modes, order,
 material prep). The person should only have to pick material settings and press go.
@@ -195,7 +173,7 @@ Send the SVG (and preview) with a short **run sheet**:
 - Any RUN-SHEET NOTE from the script (e.g. "weld in Studio")
 - Anything special: mirror for HTV, laminate before cutting, framing first
 
-## Slot & tab fits (measured on Ruan's M1 Ultra, 3 mm MDF)
+## Slot & tab fits (measured on a 20 W M1 Ultra, 3 mm MDF)
 The 20 W diode removes more than expected: on a fit-test comb (2026-11-15) a slot drawn at
 **2.80 mm was still slightly loose** for 3 mm MDF. So draw slots and mortises *narrower*
 than the sheet, never wider:
@@ -261,7 +239,7 @@ All are in `CARD_SIZES` in the script. An A4 sheet fits; anything bigger than
 
 ## Welding overlaps (no cut over cut)
 Overlapping shapes make the blade, laser, pen or foil go over the same spot twice:
-sticker sheets tear, foil doubles up, pen lines blot. Ruan's fix in Studio is a
+sticker sheets tear, foil doubles up, pen lines blot. The fix in Studio is a
 **0.01 mm outline around the whole shape**, which merges everything into one single line.
 The script does the same before export:
 - `text_path(...)` welds automatically on the cut layer and for stroked (pen/foil/line)
@@ -285,8 +263,8 @@ is welded. If no font file is available, say so rather than substituting silentl
 - Pass order: engrave (black line, light-grey fill) → score (purple) → cut (red) last.
 - Engraving on wood reads darker than the preview and edges char: say so in the run sheet.
 - Acrylic engraves white; plan the contrast for that.
-- New material or batch with slots: cut a fit-test comb first and record the result in the
-  project's `AGENTS.md` and in House lessons below.
+- New material or batch with slots: cut a fit-test comb first and record the result in
+  House lessons below.
 
 ## Blade, vinyl, pen and foil specifics
 - HTV: mirrored (`save(..., mirror=True)`), and say so in the file name:

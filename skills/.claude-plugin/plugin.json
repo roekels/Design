@@ -1,10 +1,19 @@
 {
   "name": "design",
   "displayName": "Design",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Design skills: svg-studio (clean, editable SVG with render checks, animation, sound, PNG/PDF/video export), xtool-m1-ultra (laser, blade, pen and foil files for the xTool M1 Ultra) and sculta (3D modelling and Bambu 3D printing with house print rules).",
-  "author": { "name": "roekels" },
-  "repository": "https://github.com/roekels/Design",
-  "keywords": ["svg", "laser", "vinyl", "xtool", "3d-printing", "sculta"],
+  "author": {
+    "name": "roekels"
+  },
+  "repository": "https://github.com/roekels/design",
+  "keywords": [
+    "svg",
+    "laser",
+    "vinyl",
+    "xtool",
+    "3d-printing",
+    "sculta"
+  ],
   "skills": "./"
 }

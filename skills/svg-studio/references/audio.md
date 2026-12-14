@@ -22,7 +22,7 @@ The format is the one Qwen-SVG published (profile `mdct-r16000-h512-q9-legacybg`
 
 1. **Get a waveform** (WAV, MP3, anything ffmpeg reads):
    - A file from the user.
-   - Speech or sound effects from a connected generator such as ElevenLabs, if the session has one and its output can be downloaded into the workspace. If it cannot be reached, ask the user to attach the audio.
+   - Speech or sound effects from a connected generator such as ElevenLabs, if the session has one and its output can be downloaded into the session. If it cannot be reached, ask the user to attach the audio.
    - Simple tones, beeps, horns, bells, noise: synthesise with numpy and save with `codeaudio.write_wav(path, samples, 16000)`. Sum a few sine partials with an attack and decay envelope; that is enough for cartoon sound effects.
 2. **Encode**:
    ```
