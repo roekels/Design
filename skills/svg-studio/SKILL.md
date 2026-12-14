@@ -5,18 +5,6 @@ description: Write SVG as clean, editable code and check it by rendering before 
 
 # SVG Studio
 
-## In the Design workspace (roekels/Design)
-Only when the session has the Design repo checked out (it has `cli/design` and a root
-`AGENTS.md`). In any other chat skip this section and use the scripts in this skill directly,
-handing files over in the chat.
-- Projects live in `2D-Design/svg-designs/<project>/` (`cli/design new svg <name>`): sources in
-  `design-files/`, renders in `render-files/`, finals in `export-files/`, uploads in
-  `reference-files/`. Keep the project's `AGENTS.md` current. Repo rules: root `AGENTS.md`.
-- Scripts below are in `skills/svg-studio/scripts/`. Shortcuts: `cli/design check file.svg --dest D`
-  and `cli/design render file.svg [--strip]` (writes into the project's `render-files/`).
-- Finished projects the user liked go into `2D-Design/svg-designs/examples/`.
-- Lessons from real projects go into **House lessons** at the end of this file.
-
 An SVG is a program that draws. Written well, every object, motion, subtitle and sound in it can be found by name and changed with a one-line edit. Written badly, it is a pile of anonymous paths nobody can touch. This skill is the house style for writing it well, plus scripts that let you see and hear the result, because SVG mistakes (a wrong pivot, text running off the canvas, a layer hidden behind another) are invisible in the code and obvious in a render.
 
 The conventions follow Qwen-SVG (Alibaba, Dec 2026), which showed that one code document can hold picture, motion, text and audio when each element has an explicit, named role.

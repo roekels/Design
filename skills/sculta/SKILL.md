@@ -5,7 +5,7 @@ description: Design, model and 3D print objects with Sculta, a headless pure-Rus
 
 # Sculta: 3D design and printing
 
-Part A holds the house defaults and lessons for printing on Ruan's Bambu. **They win over the
+Part A holds the house defaults and lessons for printing on a Bambu printer. **They win over the
 generic engine guide in Part B** (for example: always `units("mm")`, deliver an STL, not a GLB).
 
 ## Running Sculta (any chat or session)
@@ -20,23 +20,6 @@ claude.ai chat sandbox as well as in Claude Code. Wherever Part B says `sculta .
   option in Part B is for Claude Code only.
 - Bundled under GPL-3.0 (`vendor/sculta-3d/LICENSE`). To update: copy `bin/`, `lib/`, `wasm/`,
   `package.json` and `LICENSE` from a newer `sculta-3d` npm package and bump the plugin version.
-
-## In the Design workspace (roekels/Design)
-Only when the session has the Design repo checked out (it has `cli/design` and a root
-`AGENTS.md`). In any other chat skip this section and use the scripts in this skill directly,
-handing files over in the chat.
-- Projects live in `3D-Design/3D-Printing/<project>/` (`cli/design new 3d <name>`). Repo rules:
-  root `AGENTS.md`.
-- Model source `design-files/<part>.sculta` (or a Python generator that writes it). Keep it:
-  every change is a re-run.
-- `cli/design render design-files/part.sculta --stl` runs a strict eval with critique, writes the
-  4-view PNG into `render-files/` and the STL next to it. Look at the PNG.
-- `cli/design check part.stl` runs `scripts/printcheck.py` (bed fit, overhang by height, volume,
-  PLA weight).
-- The final STL (or 3MF) goes to `export-files/` and is sent in chat with the preview and print notes.
-- Measurements the user gives (what it must hold, fit sizes) go into the project's `AGENTS.md`
-  with their source. Fits that worked or failed go into House lessons at the end.
-- Finished projects the user liked go into `3D-Design/3D-Printing/examples/`.
 
 ## Part A: house defaults for prints
 
@@ -77,7 +60,7 @@ handing files over in the chat.
 - features() wall_min also counts small proud details. Check real walls and bores with section(part, z).
 
 ### H4. Before delivering
-- Run `cli/design check part.stl` (or `python3 scripts/printcheck.py part.stl`): size against the bed, overhang area by height, volume, PLA weight.
+- Run `python3 scripts/printcheck.py part.stl`: size against the bed, overhang area by height, volume, PLA weight.
 - Strict passed (WT=ok NM=0), preview looked at, and the notes say what was not verified (for example: not sliced).
 
 ## Part B: Sculta engine guide

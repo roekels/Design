@@ -24,7 +24,7 @@ from pathlib import Path
 
 RED, BLACK, BLUE, PURPLE, GOLD = "#FF0000", "#000000", "#0000FF", "#800080", "#C9A227"
 GREY = "#999999"  # light grey = FILLED engrave (black = line engrave only)
-WELD_OUTLINE = 0.01  # mm, Ruan's outline trick for merging overlapping shapes
+WELD_OUTLINE = 0.01  # mm, the outline trick for merging overlapping shapes
 HAIRLINE = 0.1  # mm
 
 # Flat (unfolded) sizes in mm, (width, height)
@@ -444,7 +444,7 @@ def _poly_to_d(geom) -> str:
 
 def weld(ds: list[str]) -> str | None:
     """Union overlapping shapes (letters, strokes) into one clean outline, the
-    scripted version of Ruan's '0.01 mm outline' trick in Studio.
+    scripted version of the '0.01 mm outline' trick in Studio.
     skia-pathops (keeps curves) → shapely (0.01 mm buffer) → None if neither exists."""
     try:
         import pathops  # type: ignore
